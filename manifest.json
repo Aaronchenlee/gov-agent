@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "政办助手 - 政府办公AI Agent",
+  "version": "1.0.0",
+  "description": "覆盖公文处理、政策问答、会议纪要三大场景的政府办公智能助手",
+  "icons": {
+    "16": "src/icons/icon16.png",
+    "48": "src/icons/icon48.png",
+    "128": "src/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "政办助手",
+    "default_icon": {
+      "16": "src/icons/icon16.png",
+      "48": "src/icons/icon48.png",
+      "128": "src/icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "https://dashscope.aliyuncs.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src https://api.deepseek.com https://dashscope.aliyuncs.com https://cdn.jsdelivr.net"
+  }
+}

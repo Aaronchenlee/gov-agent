@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=420, initial-scale=1.0">
+  <title>政办助手</title>
+  <link rel="stylesheet" href="popup.css">
+  <!-- CDN 依赖 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo">🏛</span>
+      <h1>政办助手</h1>
+    </div>
+    <div class="header-right">
+      <button id="historyBtn" title="对话历史">💬</button>
+      <button id="settingsBtn" title="设置">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="office">📝 公文</button>
+    <button class="tab-btn" data-tab="policy">📚 政策</button>
+    <button class="tab-btn" data-tab="meeting">📋 会议</button>
+  </nav>
+
+  <main id="tabContent" class="tab-content"></main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

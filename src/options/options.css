@@ -1,0 +1,79 @@
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #333333;
+  --text-secondary: #666666;
+  --border: #e0e4e8;
+  --primary: #1a56db;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --text: #e0e0e0;
+    --text-secondary: #a0a0b0;
+    --border: #2a3040;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg); color: var(--text); font-size: 14px;
+  display: flex; justify-content: center; align-items: flex-start;
+  min-height: 100vh; padding: 30px 16px;
+}
+
+.settings-container {
+  width: 100%; max-width: 520px;
+}
+
+header { margin-bottom: 24px; text-align: center; }
+header h1 { font-size: 22px; color: var(--primary); }
+.subtitle { font-size: 13px; color: var(--text-secondary); }
+
+.settings-section {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.settings-section h2 {
+  font-size: 15px; margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border); color: var(--primary);
+}
+
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+.form-group .hint { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+input[type="text"], input[type="password"], select {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 13px; font-family: inherit;
+  background: var(--surface); color: var(--text);
+}
+input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+.form-actions { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.test-status { font-size: 12px; }
+
+.btn-outline {
+  padding: 8px 18px; border: 1px solid var(--primary); background: var(--surface);
+  color: var(--primary); border-radius: 6px; font-size: 13px; cursor: pointer;
+}
+.btn-outline:hover { background: #e8f0fe; }
+
+.save-row { text-align: center; margin: 8px 0 20px; }
+.btn-primary {
+  padding: 10px 40px; border: none; background: var(--primary);
+  color: #fff; border-radius: 8px; font-size: 14px; font-weight: 500;
+  cursor: pointer;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+.status-msg {
+  text-align: center; font-size: 13px; margin-top: 8px; min-height: 20px;
+}
+.status-msg.success { color: #16a34a; }
+.status-msg.error { color: #dc2626; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政办助手 — 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-container">
+    <header>
+      <h1>⚙ 设置</h1>
+      <span class="subtitle">配置 AI 模型和知识库</span>
+    </header>
+
+    <section class="settings-section">
+      <h2>AI 模型配置</h2>
+
+      <div class="form-group">
+        <label>模型供应商</label>
+        <select id="apiProvider">
+          <option value="deepseek">DeepSeek（推荐）</option>
+          <option value="qwen">通义千问</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+        <span class="hint">密钥仅存储在您的浏览器中，不会上传到任何服务器</span>
+      </div>
+
+      <div class="form-group">
+        <label>API Base URL</label>
+        <input type="text" id="apiBaseUrl" placeholder="https://api.deepseek.com/v1">
+      </div>
+
+      <div class="form-group">
+        <label>聊天模型</label>
+        <select id="chatModel">
+          <option value="deepseek-chat">deepseek-chat</option>
+          <option value="deepseek-reasoner">deepseek-reasoner</option>
+          <option value="qwen-plus">qwen-plus</option>
+          <option value="qwen-max">qwen-max</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Embedding 模型</label>
+        <input type="text" id="embeddingModel" placeholder="deepseek-chat">
+        <span class="hint">用于知识库向量化的模型</span>
+      </div>
+
+      <div class="form-actions">
+        <button id="testBtn" class="btn-outline">🔌 测试连接</button>
+        <span id="testStatus" class="test-status"></span>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2>外观</h2>
+      <div class="form-group">
+        <label>主题</label>
+        <select id="theme">
+          <option value="auto">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="save-row">
+      <button id="saveBtn" class="btn-primary">💾 保存设置</button>
+    </div>
+
+    <div id="statusMsg" class="status-msg"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

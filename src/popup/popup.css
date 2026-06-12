@@ -1,0 +1,172 @@
+/*=== 全局 ===*/
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f5f7fa;
+  --text: #333333;
+  --text-secondary: #666666;
+  --border: #e0e4e8;
+  --primary: #1a56db;
+  --primary-hover: #1648c0;
+  --primary-light: #e8f0fe;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --success: #16a34a;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a2e;
+    --bg-secondary: #16213e;
+    --text: #e0e0e0;
+    --text-secondary: #a0a0b0;
+    --border: #2a3040;
+    --primary: #7eb8ff;
+    --primary-hover: #5a9fef;
+    --primary-light: #1e3050;
+    --shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 420px;
+  min-height: 520px;
+  max-height: 620px;
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/*=== 头部 ===*/
+.app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px;
+  background: var(--primary);
+  color: #fff;
+}
+.header-left { display: flex; align-items: center; gap: 8px; }
+.logo { font-size: 22px; }
+.header-left h1 { font-size: 16px; font-weight: 600; }
+.header-right button {
+  background: rgba(255,255,255,0.2); border: none; color: #fff;
+  font-size: 16px; width: 32px; height: 32px; border-radius: 6px;
+  cursor: pointer; margin-left: 6px; transition: background 0.2s;
+}
+.header-right button:hover { background: rgba(255,255,255,0.35); }
+
+/*=== Tab 导航 ===*/
+.tab-nav {
+  display: flex; border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.tab-btn {
+  flex: 1; padding: 10px 8px; border: none; background: none;
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-btn:hover { background: var(--bg-secondary); }
+
+/*=== Tab 内容区 ===*/
+.tab-content { padding: 12px; max-height: 420px; overflow-y: auto; }
+
+/*=== 模式切换 ===*/
+.mode-switcher {
+  display: flex; gap: 6px; margin-bottom: 12px;
+}
+.mode-btn {
+  flex: 1; padding: 6px 0; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text-secondary);
+  border-radius: var(--radius); font-size: 12px; cursor: pointer; transition: all 0.2s;
+}
+.mode-btn.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+
+/*=== 表单 ===*/
+.form-row { margin-bottom: 10px; }
+.form-row label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+.hint { color: #999; font-weight: 400; }
+input[type="text"], textarea, select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 13px; font-family: inherit;
+  background: var(--bg); color: var(--text); resize: vertical;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+textarea { min-height: 60px; }
+
+/*=== 按钮 ===*/
+.action-row { margin: 10px 0; display: flex; gap: 8px; }
+.btn-primary {
+  padding: 8px 20px; border: none; background: var(--primary); color: #fff;
+  border-radius: var(--radius); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary {
+  padding: 8px 16px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); border-radius: var(--radius); font-size: 13px; cursor: pointer;
+}
+.btn-small {
+  padding: 4px 10px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-secondary); border-radius: 4px; font-size: 11px; cursor: pointer;
+}
+.btn-small:hover { background: var(--bg-secondary); }
+.btn-small.danger { color: var(--danger); border-color: var(--danger); }
+
+/*=== 输出区 ===*/
+.output-area { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.output-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px; background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.output-label { font-size: 13px; font-weight: 600; color: var(--primary); }
+.output-actions { display: flex; gap: 4px; }
+
+/*=== 知识库 ===*/
+.kb-section { margin-bottom: 14px; }
+.kb-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.file-list { margin-bottom: 8px; }
+.file-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 8px; background: var(--bg-secondary); border-radius: 4px; margin-bottom: 4px;
+  font-size: 12px;
+}
+.upload-row { display: flex; gap: 8px; }
+.upload-status { margin-top: 8px; font-size: 12px; color: var(--success); }
+.empty-hint { font-size: 12px; color: var(--text-secondary); padding: 8px 0; }
+
+/*=== 问答区 ===*/
+.qa-section { margin-top: 12px; }
+.chat-box {
+  max-height: 250px; overflow-y: auto; margin-bottom: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 8px;
+  background: var(--bg-secondary);
+}
+.chat-msg {
+  margin-bottom: 10px; display: flex; gap: 8px; font-size: 13px; line-height: 1.6;
+}
+.chat-msg.user { color: var(--primary); }
+.chat-msg.ai { color: var(--text); }
+.chat-msg > span { font-size: 18px; flex-shrink: 0; }
+.ai-content { white-space: pre-wrap; word-break: break-word; }
+.chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+
+/*=== Toast ===*/
+.toast {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  padding: 8px 20px; background: #333; color: #fff; border-radius: 20px;
+  font-size: 12px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 999;
+}
+.toast.show { opacity: 1; }
+
+/*=== 滚动条 ===*/
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
